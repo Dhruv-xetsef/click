@@ -96,9 +96,22 @@ And from the command line:
 ```
 
 An optional argument cannot come before a required variadic argument.
-The optional argument would take the first value every time, so its
-default would never be used. Click raises a `TypeError` when it parses
-such a command. Use an option instead.
+Because positional arguments are matched strictly left to right, there is no
+way to tell whether the first value is meant for the optional argument or for
+the required variadic argument: the optional argument would always consume the
+first value, so its default would never be used and passing a single value
+would fail with a missing variadic argument. Click raises a `TypeError` when
+it parses such a command. Use an option instead.
+
+```{warning}
+Placing an optional argument before an *optional* variadic argument
+(`nargs=-1, required=False`) is allowed, but should be used sparingly. Because
+Click still fills positional arguments left to right, the optional argument
+always consumes the first value whenever any argument is supplied—there is no
+way for a caller to skip the optional argument and pass values directly to the
+variadic argument. Prefer an option when callers should be able to omit the
+optional value.
+```
 
 ## Argument Escape Sequences
 
